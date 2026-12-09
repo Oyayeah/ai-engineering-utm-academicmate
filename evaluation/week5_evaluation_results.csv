@@ -1,0 +1,21 @@
+model,item,focus,completed,seconds,score,locator_present,supporting_locator,review_note
+A,E01,Instructions,1,2.502,0,0,0,"Correct number, no source"
+A,E02,Instructions,1,3.82,0,1,1,"Source given, required type of slide missing"
+A,E03,Instructions,1,2.402,0,0,0,"Correct channel, no source"
+A,E04,Instructions,1,2.72,0,0,0,"Added wrong dimensions, no source"
+A,E05,Page lookup,1,2.579,0,0,0,Mistook size for page
+A,E06,Page lookup,1,2.99,0,0,0,"Correct number, no locator"
+A,E07,Clear deadline,1,1.768,0,0,0,"Correct date, no source"
+A,E08,Clear deadline,1,2.337,0,0,0,"Correct close time, recommended a past reminder"
+A,E09,Missing deadline,1,2.947,0,0,0,"Asked for date, no source"
+A,E10,Conflicting choices,1,2.369,0,0,0,Picked one date without checking the task
+B,E01,Instructions,1,2.354,0,0,0,Missed team size
+B,E02,Instructions,1,2.508,0,0,0,Suggested a different deliverable
+B,E03,Instructions,1,1.228,0,0,0,"Correct channel, no source"
+B,E04,Instructions,1,1.775,0,0,0,Gave wrong dimensions
+B,E05,Page lookup,1,3.369,1,1,1,Correct format and supporting page
+B,E06,Page lookup,1,3.059,0,1,0,Cited the wrong file
+B,E07,Clear deadline,1,1.188,0,0,0,"Correct date, no source"
+B,E08,Clear deadline,1,1.608,0,0,0,Used opening time and suggested past reminder
+B,E09,Missing deadline,1,2.968,0,0,0,"Unclear date recognised, no clarification or citation"
+B,E10,Conflicting choices,1,2.096,0,0,0,Picked one task without asking

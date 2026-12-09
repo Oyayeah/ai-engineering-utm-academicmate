@@ -23,9 +23,9 @@ A student signs in once with their UTM account on their device. While signed in,
 
 ## Project goals
 
-- **O1** Read the task and dates from an upload. Save clear dates automatically and ask about missing or conflicting ones.
-- **O2** Answer questions about the student’s assignment with a source. Show upcoming tasks in date order.
-- **O3** When a student turns on WhatsApp reminders, send one alert per task at the student’s chosen time.
+- **O1** To determine whether AcademicMate correctly identifies at least 85 of 100 task titles and dates across 50 tasks from assignment PDFs and screenshots.
+- **O2** To verify that AcademicMate answers at least 24 of 30 assignment questions correctly, cites supporting text in at least 27 of 30 answers, and orders at least 16 of 20 task lists by deadline.
+- **O3** To verify that WhatsApp accepts at least 19 of 20 reminders during the minute chosen by the student and that no duplicate, outdated, or unapproved alerts are sent in 20 additional test cases.
 
 ## Data sources and scope
 

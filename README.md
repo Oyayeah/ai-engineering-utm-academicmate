@@ -25,9 +25,9 @@ The proposed service keeps uploads in storage approved by the university and lim
 
 ## Project goals
 
-- **O1** Read the task and dates from an upload. Save clear dates automatically and ask about missing or conflicting ones.
-- **O2** Answer questions about the student’s assignment with a source. Show upcoming tasks in date order.
-- **O3** When a student turns on WhatsApp reminders, send one alert per task at the student’s chosen time.
+- **O1** To determine whether AcademicMate correctly identifies at least 85 of 100 task titles and dates across 50 tasks from assignment PDFs and screenshots.
+- **O2** To verify that AcademicMate answers at least 24 of 30 assignment questions correctly, cites supporting text in at least 27 of 30 answers, and orders at least 16 of 20 task lists by deadline.
+- **O3** To verify that WhatsApp accepts at least 19 of 20 reminders during the minute chosen by the student and that no duplicate, outdated, or unapproved alerts are sent in 20 additional test cases.
 
 ## Data sources
 
@@ -60,3 +60,11 @@ Use approved files for a hosted Colab run. The seven course files used in these 
 4. Choose **File → Download → Download .ipynb** to save the run in the repo’s `notebooks/` folder. Save the files under `week3_project/data` before Colab resets.
 
 The saved notebook was tested locally. In VS Code, use a Python notebook kernel with pandas, Pillow and pypdf. To run a local copy, replace the Colab project path in Cells 1, 3 and 7 with your repo path. Put the seven files in `data/raw/`. Full course text and images stay local.
+
+## Week 5 · Model selection
+
+Two local models answered the same ten questions. Qwen passed 0/10 and SmolLM2 passed 1/10 under the full answer-and-source rule. Both met the response time target. The decision is **HOLD**. For Week 6, keep this baseline and retest source citations and past-date handling.
+
+[Decision record](docs/week5_model_selection_decision_record.md) · [Submission PDF](docs/week5_model_selection_decision_record.pdf) · [Item scores](evaluation/week5_evaluation_results.csv) · [Local runner](notebooks/week5_model_selection.py)
+
+The private specification is stored locally at `evaluation/week5_private_eval.json`. Full replies are under `evaluation/private/`. Git ignores both.

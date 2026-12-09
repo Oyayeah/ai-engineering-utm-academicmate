@@ -12,3 +12,7 @@
 
 # Local course passages with PDF page numbers.
 /data/week4_pdf_pages/**/*.jsonl
+
+# Private Week 5 course excerpts, answer key and replies
+/evaluation/private/
+/evaluation/week5_private_eval.json
