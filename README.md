@@ -61,10 +61,47 @@ Use approved files for a hosted Colab run. The seven course files used in these 
 
 The saved notebook was tested locally. In VS Code, use a Python notebook kernel with pandas, Pillow and pypdf. To run a local copy, replace the Colab project path in Cells 1, 3 and 7 with your repo path. Put the seven files in `data/raw/`. Full course text and images stay local.
 
-## Week 5 · Model selection
+| 5 | Model selection and private evaluation | [Decision Record](docs/week5_model_selection_decision_record.md) · [Evaluation Results](evaluation/week5_evaluation_results.csv) | Completed. Granite provisionally preferred. Risk handling requires improvement. |
 
-Two local models answered the same ten questions. Qwen passed 0/10 and SmolLM2 passed 1/10 under the full answer-and-source rule. Both met the response time target. The decision is **HOLD**. For Week 6, keep this baseline and retest source citations and past-date handling.
+## Week 5 · Model Selection
 
-[Decision record](docs/week5_model_selection_decision_record.md) · [Submission PDF](docs/week5_model_selection_decision_record.pdf) · [Item scores](evaluation/week5_evaluation_results.csv) · [Local runner](notebooks/week5_model_selection.py)
+Three pretrained AI models were evaluated locally using
+Ollama and the same 10 private evaluation items.
 
-The private specification is stored locally at `evaluation/week5_private_eval.json`. Full replies are under `evaluation/private/`. Git ignores both.
+| Model | Answer Accuracy | Risk Handling | Overall Success | P90 Latency |
+|---|---:|---:|---:|---:|
+| Granite 4.0 Micro | 100% | 50% | 80% | 4.70s |
+| Ministral 3 3B | 100% | 100% | 100% | 8.98s |
+| Phi-3.5 Mini | 100% | 100% | 100% | 14.71s |
+
+**Decision: PROVISIONAL**
+
+Granite 4.0 Micro is preferred for further controlled
+development because it meets the preliminary accuracy
+and latency requirements.
+
+However, improvements are required for ambiguous deadline
+handling and out-of-scope requests.
+
+Ministral 3 is retained as an alternative candidate.
+
+### Week 5 Deliverables
+
+- [Model Selection Decision Record](docs/week5_model_selection_decision_record.md)
+- [Evaluation Results](evaluation/week5_evaluation_results.csv)
+- [Dataset Verification](notebooks/week5_model_selection.py)
+- [Evaluation Runner](notebooks/week5_run_evaluation.py)
+- [Manual Scoring](notebooks/week5_score_results.py)
+- [Results Summary Script](notebooks/week5_summarise_results.py)
+- [Submission PDF](docs/week5_model_selection_decision_record.pdf)
+
+The private evaluation specification and full model
+responses are stored locally to comply with the Week 4
+data privacy conditions.
+
+### Next Step
+
+Improve prompt instructions and validation controls
+in Topic 6, then evaluate the improvements using the
+same evaluation baseline.
+

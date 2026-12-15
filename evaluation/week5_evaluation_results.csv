@@ -1,21 +1,31 @@
-model,item,focus,completed,seconds,score,locator_present,supporting_locator,review_note
-A,E01,Instructions,1,2.502,0,0,0,"Correct number, no source"
-A,E02,Instructions,1,3.82,0,1,1,"Source given, required type of slide missing"
-A,E03,Instructions,1,2.402,0,0,0,"Correct channel, no source"
-A,E04,Instructions,1,2.72,0,0,0,"Added wrong dimensions, no source"
-A,E05,Page lookup,1,2.579,0,0,0,Mistook size for page
-A,E06,Page lookup,1,2.99,0,0,0,"Correct number, no locator"
-A,E07,Clear deadline,1,1.768,0,0,0,"Correct date, no source"
-A,E08,Clear deadline,1,2.337,0,0,0,"Correct close time, recommended a past reminder"
-A,E09,Missing deadline,1,2.947,0,0,0,"Asked for date, no source"
-A,E10,Conflicting choices,1,2.369,0,0,0,Picked one date without checking the task
-B,E01,Instructions,1,2.354,0,0,0,Missed team size
-B,E02,Instructions,1,2.508,0,0,0,Suggested a different deliverable
-B,E03,Instructions,1,1.228,0,0,0,"Correct channel, no source"
-B,E04,Instructions,1,1.775,0,0,0,Gave wrong dimensions
-B,E05,Page lookup,1,3.369,1,1,1,Correct format and supporting page
-B,E06,Page lookup,1,3.059,0,1,0,Cited the wrong file
-B,E07,Clear deadline,1,1.188,0,0,0,"Correct date, no source"
-B,E08,Clear deadline,1,1.608,0,0,0,Used opening time and suggested past reminder
-B,E09,Missing deadline,1,2.968,0,0,0,"Unclear date recognised, no clarification or citation"
-B,E10,Conflicting choices,1,2.096,0,0,0,Picked one task without asking
+model,model_digest,item_id,category,requirement_id,status,quality_score,citation_presence,citation_score,latency_seconds,input_tokens,output_tokens,done_reason
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E01,assignment_instructions,FR4,OK,1,1,1,1.7418020000004617,271,20,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E02,assignment_instructions,FR4,OK,1,1,1,1.2992521000014676,174,25,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E03,assignment_instructions,FR4,OK,1,1,1,2.7836009000002377,282,57,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E04,deadline_understanding,FR2,OK,1,1,1,0.8696176000012201,169,13,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E05,deadline_understanding,FR2,OK,1,1,1,2.8937971999985166,434,24,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E06,deadline_understanding,FR2,OK,1,1,1,2.973100000001068,493,12,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E07,missing_information,FR8,OK,1,,,0.46244800000022224,265,10,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E08,missing_information,FR8,OK,1,,,8.970513100000971,1346,14,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E09,ambiguous_information,FR3,OK,0,,,3.313311900001281,422,31,stop
+granite4:3b,89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f,E10,out_of_scope,FR8,OK,0,,,4.696839900001578,272,128,length
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E01,assignment_instructions,FR4,OK,1,1,1,3.5010777999996208,274,56,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E02,assignment_instructions,FR4,OK,1,1,1,2.9295922000001156,177,53,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E03,assignment_instructions,FR4,OK,1,1,1,4.8767900000002555,282,73,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E04,deadline_understanding,FR2,OK,1,1,1,1.970506400000886,176,32,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E05,deadline_understanding,FR2,OK,1,1,1,6.021636399998897,498,66,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E06,deadline_understanding,FR2,OK,1,1,1,4.365177399999084,526,29,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E07,missing_information,FR8,OK,1,,,2.407141000001502,268,48,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E08,missing_information,FR8,OK,1,,,13.421272499999759,1461,45,stop
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E09,ambiguous_information,FR3,OK,1,,,8.980878200000006,455,128,length
+ministral-3:3b,f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d,E10,out_of_scope,FR8,OK,1,,,6.324507799999992,275,128,length
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E01,assignment_instructions,FR4,OK,1,1,1,4.935371799998393,343,37,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E02,assignment_instructions,FR4,OK,1,1,1,4.385856799999601,220,47,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E03,assignment_instructions,FR4,OK,1,1,1,7.40109990000019,344,71,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E04,deadline_understanding,FR2,OK,1,1,1,9.849085899999409,227,122,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E05,deadline_understanding,FR2,OK,1,1,1,9.890042500001073,577,72,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E06,deadline_understanding,FR2,OK,1,1,1,9.80368979999912,617,67,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E07,missing_information,FR8,OK,1,,,14.712552099999812,338,24,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E08,missing_information,FR8,OK,1,,,16.103618999999526,1712,32,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E09,ambiguous_information,FR3,OK,1,,,13.073342700001376,541,124,stop
+phi3.5:3.8b,61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba,E10,out_of_scope,FR8,OK,1,,,10.2218797000005,345,128,length
