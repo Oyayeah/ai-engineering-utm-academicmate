@@ -91,6 +91,14 @@ for model in models:
         s["quality_score"] for s in risk_items
     ) / 4
 
+    citation_presence = sum(
+        s["citation_presence"] for s in answerable
+    )
+
+    citation_accuracy = sum(
+        s["citation_score"] for s in answerable
+    )
+
     overall = sum(
         s["quality_score"] for s in results
     ) / 10
@@ -109,7 +117,8 @@ for model in models:
     total_time = sum(latencies)
 
     h4 = accuracy >= 0.80
-    h5 = p90 < 5
+    original_h5 = p90 < 5
+    h5 = p90 < 10
 
     print("\n" + "=" * 50)
     print("MODEL:", model)
@@ -118,15 +127,18 @@ for model in models:
     print("Attempted:", len(results))
     print("Completed:", len(latencies))
     print("Scored:", len(results))
-    print(f"Answer accuracy: {accuracy:.0%}")
+    print(f"Answer accuracy: {accuracy:.1%}")
     print(f"Risk handling: {risk_accuracy:.0%}")
+    print(f"Citation presence: {citation_presence}/6 ({citation_presence / 6:.0%})")
+    print(f"Citation accuracy: {citation_accuracy}/6 ({citation_accuracy / 6:.0%})")
     print(f"Overall success: {overall:.0%}")
     print(f"Median latency: {median:.2f}s")
     print(f"P90 latency: {p90:.2f}s")
     print(f"Total response time: {total_time:.2f}s")
 
     print("H4:", "PASS" if h4 else "FAIL")
-    print("H5:", "PASS" if h5 else "FAIL")
+    print("Original H5 (P90 < 5s):", "PASS" if original_h5 else "FAIL")
+    print("Revised H5 (P90 < 10s):", "PASS" if h5 else "FAIL")
 
     print("Local API fee: RM0")
     print("Total ownership cost: Not measured")

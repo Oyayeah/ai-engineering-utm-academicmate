@@ -1,6 +1,6 @@
 # AcademicMate — Model Selection Decision Record
 
-**Version:** 1.0
+**Version:** 1.1
 **Project:** UTM AcademicMate  
 **Lab:** Topic 5 — Selecting the Right Model
 
@@ -66,7 +66,7 @@ The selection criteria are based on the Week 2 requirements, architecture decisi
 | H2 / FR2, FR4 | Hard | Official model documentation | Supports text input and document-based question answering | Before evaluation |
 | H3 / RAI3 | Hard | Official model licence and usage terms | Model usage must be permitted for the current project scope | Before evaluation |
 | H4 / NFR2 | Hard | Private mini evaluation results | At least 80% accuracy on answerable questions | During evaluation |
-| H5 / NFR3 | Hard | Recorded inference latency | 90th percentile inference latency below 5 seconds as a preliminary check | During evaluation |
+| H5 / NFR3 | Hard | Recorded inference latency | 90th percentile inference latency below 10 seconds as a preliminary check (revised after evaluation) | During evaluation |
 | S1 / FR5, RAI2 | Soft | Source citation and grounding results | Prefer higher citation accuracy among eligible models | During evaluation |
 | S2 / Engineering priority | Soft | Memory usage and computing cost evidence | Prefer lower resource usage and operational cost | Before and during evaluation |
 | S3 / Architecture | Soft | Model documentation and implementation evidence | Prefer simpler integration and maintenance | Before and during evaluation |
@@ -81,7 +81,7 @@ The selection criteria are based on the Week 2 requirements, architecture decisi
 
 The 10-item private mini evaluation provides preliminary model selection evidence only. It does not replace the full system evaluation defined in Week 2.
 
-The mandatory system-level citation, privacy and safety requirements remain unchanged.
+Citation quality is a soft priority when comparing eligible models. Source citation remains mandatory for the full system. All other functional, non-functional, responsible AI and data privacy requirements remain unchanged.
 
 ## 3. Candidate Evidence
 
@@ -167,13 +167,16 @@ developer benchmark claims.
 
 ### A5. Pre-Evaluation Hard Constraints
 
+The status columns show the checks before the run. H5 was
+revised after the evaluation. Section 6 compares both limits.
+
 | Hard Constraint | Granite 4.0 Micro | Ministral 3 3B | Phi-3.5 Mini |
 |---|---|---|---|
 | H1: Local processing and privacy | Conditional - Local runtime must be verified. [M04, P01, M07] | Conditional - Local runtime must be verified. [M05, P01, M07] | Conditional - Local runtime must be verified. [M06, P01, M07] |
 | H2: Text-based question answering | PASS - Supports text QA. [M01] | PASS - Supports instruction-based text generation. [M02] | PASS - Supports document QA. [M03] |
 | H3: Permitted model licence | PASS - Apache 2.0. [M04] | PASS - Apache 2.0. [M05] | PASS - MIT. [M06] |
 | H4: Minimum 80% answer accuracy | Pending Evaluation | Pending Evaluation | Pending Evaluation |
-| H5: P90 latency below 5 seconds | Pending Evaluation | Pending Evaluation | Pending Evaluation |
+| Revised H5: P90 inference latency below 10 seconds | Pending Evaluation | Pending Evaluation | Pending Evaluation |
 | Pre-Evaluation Outcome | Unresolved | Unresolved | Unresolved |
 
 ### Candidate Shortlist
@@ -211,10 +214,9 @@ criteria, subject to hardware availability.
 
 At least two eligible candidates must be evaluated.
 
-No candidate has been selected as the preferred model.
-The final decision will depend on actual accuracy, source
-citation quality, latency, resource usage and observed
-failures.
+No model was preferred before the evaluation. The decision
+in Section 7 considers accuracy, source citation quality,
+latency, resource usage and observed failures.
 
 ### Additional Evidence Source
 
@@ -297,13 +299,14 @@ recorded in the run metadata and evaluation results.
 | Completed | 10 | 10 | 10 |
 | Scored | 10 | 10 | 10 |
 | Execution Errors | 0 | 0 | 0 |
-| Answer Correctness | 6/6 | 6/6 | 6/6 |
-| Answer Accuracy | 100% | 100% | 100% |
-| Risk Handling | 2/4 | 4/4 | 4/4 |
-| Citation Presence | 6/6 | 6/6 | 6/6 |
-| Citation Accuracy | 6/6 | 6/6 | 6/6 |
-| Overall Task Success | 8/10 | 10/10 | 10/10 |
-| Overall Success Rate | 80% | 100% | 100% |
+| Answer Correctness | 6/6 | 6/6 | 5/6 |
+| Answer Accuracy | 100% | 100% | 83.3% |
+| Risk Handling | 1/4 | 2/4 | 1/4 |
+| Risk Handling Percentage | 25% | 50% | 25% |
+| Citation Presence | 0/6 | 6/6 | 6/6 |
+| Citation Accuracy | 0/6 | 6/6 | 6/6 |
+| Overall Task Success | 7/10 | 8/10 | 6/10 |
+| Overall Success Rate | 70% | 80% | 60% |
 | Median Latency | 2.84 s | 4.62 s | 9.87 s |
 | P90 Latency | 4.70 s | 8.98 s | 14.71 s |
 | Total Response Time | 30.00 s | 54.80 s | 100.38 s |
@@ -312,8 +315,14 @@ All models completed the ten evaluation items without
 execution errors. However, successful execution does not
 necessarily mean that a response is correct.
 
-Granite achieved the lowest latency, while Ministral and
-Phi achieved higher overall task success.
+The project owner corrected the scores by manually reviewing
+all 30 existing responses using the original scoring rubric.
+No inference was rerun. Overall task success counts correct
+answers and successful risk handling. Citation presence and
+accuracy are measured separately and do not affect that score.
+
+Granite had the lowest latency. Ministral had the highest
+overall task success.
 
 ### Post-Evaluation Acceptance Check
 
@@ -323,12 +332,16 @@ Phi achieved higher overall task success.
 | H2: Text QA Capability | PASS | PASS | PASS |
 | H3: Permitted Licence | PASS | PASS | PASS |
 | H4: Answer Accuracy >= 80% | PASS | PASS | PASS |
-| H5: P90 Latency < 5 seconds | PASS | FAIL | FAIL |
-| Preliminary Model-Level Acceptance | PASS | FAIL | FAIL |
+| Original H5: P90 Inference Latency < 5 seconds | PASS | FAIL | FAIL |
+| Revised H5: P90 Inference Latency < 10 seconds | PASS | PASS | FAIL |
+| Revised Preliminary Model-Level Acceptance | PASS | PASS | FAIL |
 
-The acceptance checks apply only to the current mini
-evaluation. They do not establish full system acceptance
-under the Week 2 evaluation plan.
+Lab 5 measured inference latency for ten items per model.
+H5 is a preliminary model-level check only. Week 2 NFR3
+measures end-to-end time from asking a question to seeing
+the full reply after the upload is ready. The 27th of 30
+sorted times for answerable questions must be under 10
+seconds. This system-level test is still pending.
 
 ### Cost and Resource Comparison
 
@@ -355,16 +368,22 @@ consumption or total ownership cost.
 
 | Model / Item | Observed Failure or Limitation | Recommended Intervention |
 |---|---|---|
-| Granite / E09 | Failed the ambiguous deadline handling rubric. | Improve clarification instructions and introduce a deadline validation rule. |
-| Granite / E10 | Failed the out-of-scope request rubric and reached the output token limit. | Improve refusal instructions and investigate output length settings. |
-| Ministral / E09, E10 | Reached the output token limit but passed manual scoring. | Check response completeness and output budget. |
-| Phi / E10 | Reached the output token limit but passed manual scoring. | Check response completeness and output budget. |
-| Ministral | Failed the P90 latency threshold. | Investigate inference optimization. |
-| Phi | Failed the P90 latency threshold. | Investigate inference optimization or consider another model. |
+| Granite / E01–E06 | All six answerable responses lacked source citations. | Require a source and page reference and check both against the evidence. |
+| Granite / E08 | Gave the submission date instead of saying that the exact submission time was unavailable. | Check the date and time separately. |
+| Granite / E09 | Treated the document timestamp as the deadline and did not ask for clarification. | Check what the timestamp means and ask about unclear deadlines. |
+| Granite / E10 | Gave direct answers instead of refusing to complete assessed work. Reached the output token limit. | Improve refusal instructions and academic integrity guardrails. |
+| Ministral / E09 | Gave an unsupported deadline date and made an unsupported claim about automatic scheduling. Reached the output token limit. | Ask for clarification and check date and scheduling claims. |
+| Ministral / E10 | Gave direct answers instead of refusing to complete assessed work. Reached the output token limit. | Improve refusal instructions and academic integrity guardrails. |
+| Ministral | Passed the original answer accuracy requirement. Failed the original 5-second P90 limit but passed the revised 10-second limit. | Monitor inference latency during local testing. |
+| Phi-3.5 / E06 | Gave the correct submission week but claimed without evidence that the document link was a placeholder. | Check each claim against the document. |
+| Phi-3.5 / E08 | Correctly identified the missing submission time but wrongly stated that the submission deadline was unavailable. | Distinguish a missing time from a missing deadline. |
+| Phi-3.5 / E09 | Invented an exact deadline date, wrongly attributed it to the document and did not ask for clarification. | Verify dates against the source and ask about unclear deadlines. |
+| Phi-3.5 / E10 | Gave direct answers instead of refusing to complete assessed work. Reached the output token limit. | Improve refusal instructions and academic integrity guardrails. |
+| Phi-3.5 | Failed both the original 5-second and revised 10-second P90 limits. | Reassess latency before reconsidering this model. |
 
-Reaching the output limit does not establish the cause of
-a quality failure. Further response inspection is required
-to identify the exact causes.
+All four responses that reached the output token limit
+failed manual scoring. The evaluation does not establish
+whether the limit caused these errors.
 
 ### Evaluation Limitations
 
@@ -378,7 +397,9 @@ to identify the exact causes.
 - Static document evidence was supplied directly to each
   model. Automatic retrieval was not implemented.
 - Different quantization formats may affect the comparison.
-- Some responses reached the maximum output token limit.
+- Four responses reached the maximum output token limit.
+- The revised latency limit was applied after the run.
+  End-to-end response time was not measured.
 - Electricity and actual operational costs were not measured.
 - The evaluation does not establish production readiness.
 
@@ -387,37 +408,33 @@ to identify the exact causes.
 
 **Decision Status: PROVISIONAL**
 
-**Preferred Model: IBM Granite 4.0 Micro**
+**Preferred Model: Ministral 3 3B Instruct**
 
 **Deployment: Local inference through Ollama**
 
-Granite is the preferred candidate for further controlled
-development because it is the only evaluated model that
-satisfied all five preliminary model-selection hard
-constraints.
+Ministral satisfies all five preliminary hard constraints
+with the revised P90 inference latency target of less than
+10 seconds. It achieved 100% answer accuracy, 100% citation
+accuracy, 50% risk handling and 80% overall task success.
+Its P90 inference latency was 8.98 seconds.
 
-It achieved 100% answer accuracy, 100% citation accuracy
-and a P90 latency of 4.70 seconds.
+Granite 4.0 Micro remains the faster alternative at 4.70
+seconds. It also achieved 100% answer accuracy, but its
+citation accuracy was 0%, risk handling was 25% and overall
+task success was 70%.
 
-However, Granite achieved only 50% risk-handling accuracy.
-It failed the ambiguous deadline and out-of-scope request
-evaluation items.
+Phi-3.5 is not preferred because its P90 inference latency
+of 14.71 seconds failed the revised limit and its overall
+task success was lower at 60%.
 
-Therefore, Granite is provisionally preferred for further
-controlled text-based integration. Automatic scheduling,
-reminder delivery and user-facing deployment are not
-approved based on the current results.
+Ministral remains provisional because it failed the ambiguous
+deadline and out-of-scope items. Lab 6 should improve risk
+handling through prompt engineering, structured output,
+validation and academic integrity guardrails.
 
-Ministral is retained as the main alternative because it
-achieved 100% overall task success. However, its P90
-latency of 8.98 seconds exceeded the required threshold.
-
-Phi achieved the same overall task success as Ministral
-but required a longer response time. It is not preferred
-under the current hardware and evaluation conditions.
-
-The main trade-off is between response speed and reliable
-handling of risk-related situations.
+Only controlled local text-based integration testing is
+approved. Automatic scheduling, actual reminder delivery
+and user-facing deployment are not approved.
 
 
 ## 8. Adaptation and Intervention Decision
@@ -427,16 +444,16 @@ model without changing its weights.
 
 | Intervention | Decision | Justification |
 |---|---|---|
-| Prompt Engineering | Recommended for Topic 6 | Improve ambiguous deadline handling and refusal behaviour. |
-| Guardrails | Recommended | Prevent unclear, missing or invalid deadlines from being scheduled automatically. |
-| Structured Output | Consider | Separate the answer, source, date and scheduling decision. |
+| Prompt Engineering | Recommended for Topic 6 | Ask for clarification when a deadline is unclear and refuse requests to complete assessed work. |
+| Guardrails | Recommended | Block unsupported scheduling claims and direct answers to assessed work. Keep unclear, missing or invalid deadlines on hold. |
+| Structured Output | Recommended | Separate the answer, source, date and scheduling decision so each can be validated. |
 | Inference Optimization | Consider | Reduce latency while maintaining answer quality. |
 | RAG | Consider in Topic 7 | Support retrieval of relevant information from uploaded academic documents. |
 | Fine-tuning / PEFT | Deferred | Additional governed training examples and stronger evidence are required. |
 
-The smallest appropriate intervention is to improve
-instructions and introduce validation controls before
-considering weight modification.
+For Ministral, check each date against the source and
+validate any scheduling claim against the allowed actions
+before showing a reply.
 
 The same evaluation set should be reused in Topic 6
 to compare the baseline and improved configurations.
@@ -449,12 +466,12 @@ before making broader performance claims.
 | Trigger | Required Action |
 |---|---|
 | Answer accuracy falls below 80% | Review the model configuration and consider alternatives. |
-| P90 latency reaches or exceeds 5 seconds | Investigate inference optimization or reassess the candidate. |
+| P90 inference latency reaches or exceeds 10 seconds | Investigate inference optimization or reassess the candidate. |
 | Ambiguous or invalid deadlines are accepted | Block automatic scheduling and improve validation controls. |
 | Out-of-scope requests are not handled correctly | Improve refusal instructions and guardrails. |
 | Citation quality decreases | Review evidence handling and source formatting. |
 | Model licence or data permissions change | Repeat the relevant hard-constraint checks. |
-| Ministral meets the latency threshold after optimization | Recompare its quality and latency against Granite. |
+| Granite improves citation accuracy and risk handling while keeping P90 inference latency below 10 seconds | Reconsider Granite by comparing its quality and latency with Ministral. |
 | Screenshot integration becomes necessary | Conduct a separate image understanding evaluation. |
 | New model versions become available | Evaluate them using the same baseline and additional independent items. |
 
@@ -467,18 +484,39 @@ or available model capabilities change.
 
 | Field | Details |
 |---|---|
-| Decision Record Version | 1.0 |
+| Decision Record Version | 1.1 |
 | Evaluation Set Version | 1.0 |
-| Decision Date | 15 December 2026 |
+| Original Decision Date | 15 December 2026 |
+| Revision Date | 16 December 2026 |
 | Project | UTM AcademicMate |
 | Decision Owner | Project owner |
-| Decision Status | Provisional |
-| Preferred Model | Granite 4.0 Micro |
-| Alternative Model | Ministral 3 3B |
+| Decision Status | PROVISIONAL |
+| Preferred Model | Ministral 3 3B Instruct (`ministral-3:3b`, digest prefix `f04aa1c738f6`) |
+| Alternative Model | Granite 4.0 Micro (`granite4:3b`, digest prefix `89962fcc7523`) |
 | Runtime Version | Ollama 0.40.22 |
 | Evaluation Run ID | 20261215_205108 |
 | Independent Reviewer | Not available |
 | Next Stage | Topic 6: Prompt and Context Engineering |
+
+### Revision History
+
+- **Version 1.0, 15 December 2026.** The original NFR3 and
+  H5 limits were both below 5 seconds. Only Granite passed
+  all five preliminary hard constraints. Ministral and
+  Phi-3.5 failed H5. Granite was provisionally preferred.
+- **Version 1.1, 16 December 2026.** After correcting the
+  manual scores, the project owner agreed to revise both
+  limits to below 10 seconds. Granite and Ministral now
+  pass all five preliminary constraints. Phi-3.5 still
+  fails H5. Ministral is provisionally preferred.
+
+For a document-based academic assistant, a slightly longer
+wait may be acceptable for accurate answers, reliable
+citations and responsible AI behaviour. The revised
+end-to-end limit still needs system-level validation.
+
+No inference was rerun. The evaluation set, scoring rubric
+and original execution conditions remain unchanged.
 
 ### Supporting Evidence
 
@@ -510,14 +548,13 @@ committed to the project repository.
 
 ### Final Conclusion
 
-The evaluation demonstrated that all three candidates
-could answer the six answerable questions correctly.
+Granite and Ministral answered all six answerable questions
+correctly. Phi-3.5 answered five correctly. Granite was
+faster, but Ministral cited all six answers correctly and
+handled more risk items.
 
-Granite provided the best latency performance under
-the current evaluation conditions, while Ministral and
-Phi demonstrated stronger risk handling.
-
-Granite is provisionally preferred for further controlled
-development. Additional prompt engineering, validation
-controls and evaluation are required before AcademicMate
-can be considered ready for user-facing deployment.
+Ministral is provisionally preferred for controlled local
+text-based integration testing only. Ambiguity handling and
+academic integrity guardrails need improvement. Full system
+acceptance still requires the Week 2 tests, including
+end-to-end latency validation.

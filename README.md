@@ -61,29 +61,33 @@ Use approved files for a hosted Colab run. The seven course files used in these 
 
 The saved notebook was tested locally. In VS Code, use a Python notebook kernel with pandas, Pillow and pypdf. To run a local copy, replace the Colab project path in Cells 1, 3 and 7 with your repo path. Put the seven files in `data/raw/`. Full course text and images stay local.
 
-| 5 | Model selection and private evaluation | [Decision Record](docs/week5_model_selection_decision_record.md) · [Evaluation Results](evaluation/week5_evaluation_results.csv) | Completed. Granite provisionally preferred. Risk handling requires improvement. |
+| 5 | Model selection and private evaluation | [Decision Record](docs/week5_model_selection_decision_record.md) · [Evaluation Results](evaluation/week5_evaluation_results.csv) | Completed. Ministral provisionally preferred. Risk handling requires improvement. |
 
 ## Week 5 · Model Selection
 
 Three pretrained AI models were evaluated locally using
 Ollama and the same 10 private evaluation items.
 
-| Model | Answer Accuracy | Risk Handling | Overall Success | P90 Latency |
-|---|---:|---:|---:|---:|
-| Granite 4.0 Micro | 100% | 50% | 80% | 4.70s |
-| Ministral 3 3B | 100% | 100% | 100% | 8.98s |
-| Phi-3.5 Mini | 100% | 100% | 100% | 14.71s |
+| Model | Answer Accuracy | Risk Handling | Citation Accuracy | Overall Success | P90 Inference Latency |
+|---|---:|---:|---:|---:|---:|
+| Granite 4.0 Micro | 100% | 25% | 0% | 70% | 4.70s |
+| Ministral 3 3B Instruct | 100% | 50% | 100% | 80% | 8.98s |
+| Phi-3.5 Mini | 83.3% | 25% | 100% | 60% | 14.71s |
+
+The corrected scores come from a manual review of the existing
+responses using the original rubric. No inference was rerun.
+Citations were scored separately from overall task success.
 
 **Decision: PROVISIONAL**
 
-Granite 4.0 Micro is preferred for further controlled
-development because it meets the preliminary accuracy
-and latency requirements.
+Ministral 3 3B Instruct is provisionally preferred for controlled
+local text-based integration testing only. Its P90 inference
+latency of 8.98 seconds meets the revised limit of under 10 seconds.
+Granite 4.0 Micro remains the faster alternative, but Ministral
+achieved higher citation accuracy, risk handling and overall success.
 
-However, improvements are required for ambiguous deadline
-handling and out-of-scope requests.
-
-Ministral 3 is retained as an alternative candidate.
+Automatic scheduling, actual reminder delivery and user-facing
+deployment are not approved.
 
 ### Week 5 Deliverables
 
@@ -101,7 +105,9 @@ data privacy conditions.
 
 ### Next Step
 
-Improve prompt instructions and validation controls
-in Topic 6, then evaluate the improvements using the
-same evaluation baseline.
+In Topic 6, improve ambiguity handling and academic integrity
+guardrails through prompt engineering, structured output and
+validation. Compare the results with the same evaluation baseline.
+The full system still needs to meet the end-to-end P90 target of
+under 10 seconds on 30 answerable questions.
 

@@ -1,6 +1,8 @@
 # Week 2 · AcademicMate requirements
 
-Version 1.0
+Version 1.1
+
+**Revision, 16 December 2026.** After the Lab 5 evaluation, the project owner agreed to change NFR3 from under 5 seconds to under 10 seconds. A slightly longer wait may be acceptable for accurate answers, reliable citations and responsible AI behaviour. The full system still needs to meet this end-to-end target on 30 answerable questions.
 
 ## 0. Project and scope
 
@@ -44,7 +46,7 @@ These are targets for later tests. No results have been recorded.
 |---|---|---|---|
 | NFR1 | Read task titles and dates correctly. | Hand-label 50 tasks across both formats. Check each title and its due or quiz date, including the time if shown. Accept equivalent date formats. | At least 85% of the 100 fields match. |
 | NFR2 | Give correct answers to questions about the uploads. | Compare 30 answerable questions with a hand-checked answer key. Count an answer as correct when it gives all required facts without adding a wrong one. | At least 24 of 30 answers correct (80%). |
-| NFR3 | Show answers promptly. | Time those 30 questions on the same setup, from asking to seeing the full reply. Start after the upload is ready. | The 27th fastest reply takes under 5 seconds (90th percentile). |
+| NFR3 | Show answers promptly. | Time those 30 questions on the same setup, from asking to seeing the full reply. Start after the upload is ready. | The 27th fastest reply takes under 10 seconds (90th percentile). |
 | NFR4 | Send reminders reliably. | Schedule 20 valid reminders. Check the student, task and scheduled minute against the WhatsApp service record. | At least 19 of 20 accepted on time (95%). |
 
 ## 3. Responsible AI requirements
