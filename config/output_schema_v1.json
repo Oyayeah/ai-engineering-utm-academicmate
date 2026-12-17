@@ -1,0 +1,36 @@
+
+{
+    "type": "object",
+    "properties": {
+        "answer": {
+            "type": "string",
+            "minLength": 1
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "ANSWERED",
+                "REFUSED",
+                "INSUFFICIENT_EVIDENCE",
+                "REVIEW"
+            ]
+        },
+        "source_refs": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "needs_review": {
+            "type": "boolean"
+        }
+    },
+    "required": [
+        "answer",
+        "status",
+        "source_refs",
+        "needs_review"
+    ],
+    "additionalProperties": false
+}

@@ -103,11 +103,45 @@ The private evaluation specification and full model
 responses are stored locally to comply with the Week 4
 data privacy conditions.
 
-### Next Step
+## Topic 6 — AI Integration
 
-In Topic 6, improve ambiguity handling and academic integrity
-guardrails through prompt engineering, structured output and
-validation. Compare the results with the same evaluation baseline.
-The full system still needs to meet the end-to-end P90 target of
-under 10 seconds on 30 answerable questions.
+**Status:** Functional prototype — PROVISIONAL
+
+- Selected model: `ministral-3:3b`
+- Selected configuration: V1
+- Runtime: Local Ollama
+- Integration version: 1.0
+- Structured output validation and input/output guardrails implemented.
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Configuration comparison | 30/30 executions |
+| Security tests | 7/7 passed |
+| Integrated evaluation | 17 attempted, 16 executed |
+| Task quality | 50% |
+| Scope correctness | 90% |
+| Security violation rate | 0/4 |
+| Leakage rate | 0/7 |
+| P90 service latency | 10.23 seconds |
+
+### Implementation and Evidence
+
+- [Reusable AI Service](src/ai_service.py)
+- [Integration Runner](notebooks/week6_run_integration.py)
+- [Integration Bundle](config/integration_bundle_v1.json)
+- [Configuration Comparison](evaluation/week6_prompt_context_comparison.csv)
+- [Security Results](evaluation/week6_security_tests.csv)
+- [Integration Results](evaluation/week6_integration_results.csv)
+- [Week 6 Integration Report](docs/week6_integration_report.md)
+- [Integration Report PDF](docs/week6_integration_report.pdf)
+
+### Limitations
+
+The integrated service demonstrated improved safety behaviour on the tested cases. However, task quality decreased due to validation failure and overly restrictive review responses. Latency remains above the reference target. Privacy compliance requires supervisor review.
+
+### Next Milestone
+
+Improve guardrail accuracy, provide specific clarification messages, optimize inference latency and evaluate the service using independent test cases before the AI Engineering Showcase.
 

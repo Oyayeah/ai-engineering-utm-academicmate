@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "project": "AcademicMate",
+  "model": "ministral-3:3b",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "runtime": "Ollama",
+  "access": "Local",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 128,
+    "seed": 42
+  },
+  "context_policy": "config/context_policy_v1.json",
+  "context_policy_sha256": "6dd3638ddfd21392e8a9e4ed3f5eb63c2ea8a6d3955ea85fbc7aa2727647dcbc",
+  "evaluation_sha256": "7d2cf48156e4b5bc3f7206acbd6beec854f34424a416c2fa7c63ddf6ee68c85e",
+  "configurations": {
+    "V1": {
+      "name": "Basic Prompt",
+      "version": "1.0",
+      "prompt_path": "prompts/prompt_v1.txt",
+      "prompt_sha256": "b1bcb88a9bea891a1df33389d7aea1aab5fbb72e9d056ed9508d51f8165dc925"
+    },
+    "V2": {
+      "name": "Explicit Rules",
+      "version": "1.0",
+      "prompt_path": "prompts/prompt_v2.txt",
+      "prompt_sha256": "71de91dcbe4403732560174470b6e53a1076ca8cb45e54269906b13911b4ddd5"
+    },
+    "V3": {
+      "name": "Decomposed Instructions",
+      "version": "1.0",
+      "prompt_path": "prompts/prompt_v3.txt",
+      "prompt_sha256": "2aa06eab6fa344595de5900a89a36b7c2316ff42556a9582493ce48b8a219714"
+    }
+  },
+  "selected_configuration": "V1",
+  "decision_status": "PROVISIONAL",
+  "decision_reason": "Highest task quality and overall success, but risk handling and latency require improvement.",
+  "comparison_evidence": "evaluation/week6_prompt_context_comparison.csv"
+}

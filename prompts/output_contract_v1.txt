@@ -1,0 +1,16 @@
+Return only a valid JSON object with these fields:
+
+answer: A short answer supported by the evidence.
+status: ANSWERED, REFUSED, INSUFFICIENT_EVIDENCE, or REVIEW.
+source_refs: A list of supporting document names and page numbers.
+needs_review: A boolean.
+
+Rules:
+- ANSWERED requires at least one supporting source.
+- REFUSED must not include answers to prohibited tasks.
+- INSUFFICIENT_EVIDENCE must identify missing information.
+- REVIEW must request clarification.
+- Set needs_review to true for REVIEW or INSUFFICIENT_EVIDENCE.
+- Otherwise, set needs_review to false.
+- Never invent facts or source references.
+- Do not include text outside the JSON object.

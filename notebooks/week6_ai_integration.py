@@ -42,3 +42,25 @@ print("Approved scope:", APPROVED_SCOPE)
 print("Evaluation items:", len(items))
 print("Evaluation hash: PASS")
 print("Workspace ready!")
+
+# ==========================================
+# A0 - INTERACTION CONTRACT
+# ==========================================
+
+CALLBACK_REQUIREMENTS = {
+    "input_check": ["FR4", "FR8", "RAI3"],
+    "prepare": ["FR2", "FR4", "RAI2"],
+    "invoke": ["NFR2", "NFR3", "RAI3"],
+    "validate": ["FR2", "FR5", "FR8"],
+    "output_check": [
+        "FR3", "FR5", "FR8",
+        "RAI1", "RAI2", "RAI3"
+    ]
+}
+
+print("\n=== A0: INTERACTION CONTRACT ===")
+
+for callback, requirements in CALLBACK_REQUIREMENTS.items():
+    print(f"{callback}: {', '.join(requirements)}")
+
+print("Interaction contract mapped.")

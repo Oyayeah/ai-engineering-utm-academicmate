@@ -16,3 +16,11 @@
 # Private Week 5 course excerpts, answer key and replies
 /evaluation/private/
 /evaluation/week5_private_eval.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Notebook checkpoints and local Week 6 backups
+.ipynb_checkpoints/
+/.local_archive/
